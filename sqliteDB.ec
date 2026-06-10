@@ -140,7 +140,7 @@ public:
 
       if(inBegin) commit();
       lockingMode = "normal";
-      if((SQLiteResult)sqlite3_close(db) == busy)
+      if((SQLiteResult)sqlite3_close_v2(db) == busy)
          PrintLn("Can't close SQLite DB (busy)");
    }
 
