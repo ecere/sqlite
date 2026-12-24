@@ -118,6 +118,10 @@ ECFLAGS += -module $(MODULE)
 ECFLAGS += \
 	 -nolinenumbers
 
+ifdef SQLITE_NOREGEXP
+ECFLAGS += -DSQLITE_NOREGEXP
+endif
+
 # PLATFORM-SPECIFIC OPTIONS
 
 ifdef WINDOWS_TARGET
@@ -126,7 +130,7 @@ OFLAGS += -static-libgcc
 
 ifndef STATIC_LIBRARY_TARGET
 
-ifndef STATIC_LIBRARY_TARGET
+ifndef SQLITE_NOREGEXP
 LIBS += $(call _L,gnurx-0)
 endif
 
@@ -189,15 +193,15 @@ endif
 else
 	$(AR) rcs $(TARGET) $(OBJECTS) $(LIBS)
 endif
-	$(call mkdir,$(EC_SQLITE_ABSPATH)/$(SODESTDIR))
-	$(call cp,$(TARGET),$(EC_SQLITE_ABSPATH)/$(SODESTDIR))
+	$(call mkdir,$(EC_SQLITE_ABSPATH)$(SODESTDIR))
+	$(call cp,$(TARGET),$(EC_SQLITE_ABSPATH)$(SODESTDIR))
 ifdef LINUX_TARGET
 	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(OBJ)$(LP)$(MODULE)$(SO).0.0
 	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(OBJ)$(LP)$(MODULE)$(SO).0
 	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(OBJ)$(LP)$(MODULE)$(SO)
-	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(EC_SQLITE_ABSPATH)/$(SODESTDIR)$(LP)$(MODULE)$(SO).0.0
-	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(EC_SQLITE_ABSPATH)/$(SODESTDIR)$(LP)$(MODULE)$(SO).0
-	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(EC_SQLITE_ABSPATH)/$(SODESTDIR)$(LP)$(MODULE)$(SO)
+	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(EC_SQLITE_ABSPATH)$(SODESTDIR)$(LP)$(MODULE)$(SO).0.0
+	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(EC_SQLITE_ABSPATH)$(SODESTDIR)$(LP)$(MODULE)$(SO).0
+	ln -sf $(LP)$(MODULE)$(SO).0.0.1 $(EC_SQLITE_ABSPATH)$(SODESTDIR)$(LP)$(MODULE)$(SO)
 endif
 
 # SYMBOL RULES

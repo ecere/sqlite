@@ -8,7 +8,7 @@ public import "ecrt"
 
 #define __restrict
 
-#if !defined(ECERE_STATIC) && !defined(__UWP__)
+#if !defined(EC_STATIC) && !defined(__UWP__) && !defined(SQLITE_NOREGEXP)
 
 #define __STDC_NO_VLA__
 
@@ -20,7 +20,7 @@ static String lastRegex;
 
 static void sqlite_regexp(sqlite3_context * context, int argc, sqlite3_value ** values)
 {
-#if !defined(ECERE_STATIC) && !defined(__UWP__)
+#if !defined(EC_STATIC) && !defined(__UWP__) && !defined(__UWP__) && !defined(SQLITE_NOREGEXP)
    String reg  = (String)sqlite3_value_text(values[0]);
    String text = (String)sqlite3_value_text(values[1]);
    if(lastRegex && !strcmp(reg, lastRegex));
@@ -132,7 +132,7 @@ public:
 
    ~SQLiteDB()
    {
-#if !defined(ECERE_STATIC) && !defined(__UWP__)
+#if !defined(EC_STATIC) && !defined(__UWP__) && !defined(SQLITE_NOREGEXP)
       // TOFIX: Doing this here now
       delete lastRegex;
       regfree(&regex);
