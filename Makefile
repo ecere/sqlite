@@ -99,16 +99,14 @@ LIBS += \
 endif
 
 PRJ_CFLAGS += \
-	 $(if $(WINDOWS_TARGET), \
-          -I./sqlite-3.41.0,) \
+	 -I./sqlite-3.41.0 \
 	 $(if $(DEBUG), -g, -O2 -ffast-math) $(FPIC) -w -DREPOSITORY_VERSION="\"$(REPOSITORY_VER)\"" \
 			 -DSQLITE_DEFAULT_LOCKING_MODE=1 \
 			 -DSQLITE_ENABLE_RTREE=1 \
 			 -DSQLITE_OMIT_AUTHORIZATION
 
 CUSTOM1_PRJ_CFLAGS = \
-	 $(if $(WINDOWS_TARGET), \
-          -I./sqlite-3.41.0) \
+	 -I./sqlite-3.41.0 \
 	 $(if $(DEBUG), -g, -O2) $(FPIC) -w -DREPOSITORY_VERSION="\"$(REPOSITORY_VER)\"" \
 			 -DSQLITE_DEFAULT_LOCKING_MODE=1 \
 			 -DSQLITE_ENABLE_RTREE=1 \

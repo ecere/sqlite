@@ -99,8 +99,7 @@ RESOURCES = \
 LIBS += $(SHAREDLIB) $(EXECUTABLE) $(LINKOPT)
 
 PRJ_CFLAGS += \
-	 $(if $(WINDOWS_TARGET), \
-          -I./sqlite-3.41.0,) \
+	 -I./sqlite-3.41.0 \
 	 $(if $(DEBUG), -g, -O2 -ffast-math) $(FPIC) -Wall -DREPOSITORY_VERSION="\"$(REPOSITORY_VER)\"" \
 			 -DECRT_STATIC \
 			 -DSQLITE_DEFAULT_LOCKING_MODE=1 \
@@ -108,8 +107,7 @@ PRJ_CFLAGS += \
 			 -DSQLITE_OMIT_AUTHORIZATION
 
 CUSTOM1_PRJ_CFLAGS = \
-	 $(if $(WINDOWS_TARGET), \
-			 -I./sqlite-3.41.0,) \
+	 -I./sqlite-3.41.0 \
 	 $(if $(DEBUG), -g, -O2) $(FPIC) -Wall -DREPOSITORY_VERSION="\"$(REPOSITORY_VER)\"" \
 			 -DEC_STATIC \
 			 -DSQLITE_DEFAULT_LOCKING_MODE=1 \
