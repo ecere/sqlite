@@ -142,8 +142,12 @@ endif
 endif
 endif
 
+ifeq ($(HOST_ARCH),x86_64)
+ifndef OSX_TARGET
 CFLAGS += \
 	 -mmmx -msse -msse2 -msse3 -msse4
+endif
+endif
 
 CECFLAGS += -cpp $(_CPP)
 
