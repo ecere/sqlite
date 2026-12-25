@@ -75,13 +75,11 @@ ECOBJECTS = $(call shwspace,$(addprefix $(OBJ),$(patsubst %.ec,%$(O),$(notdir $(
 
 BOWLS = $(call shwspace,$(addprefix $(OBJ),$(patsubst %.ec,%$(B),$(notdir $(_ECSOURCES)))))
 
-_OBJECTS = \
-	$(if $(LINUX_TARGET),,$(OBJ)sqlite3.o)
+_OBJECTS = $(OBJ)sqlite3.o
 
 OBJECTS = $(_OBJECTS) $(ECOBJECTS) $(OBJ)$(MODULE).main$(O)
 
-SOURCES = $(ECSOURCES) \
-	$(if $(LINUX_TARGET),,./sqlite-3.41.0/sqlite3.c)
+SOURCES = $(ECSOURCES) ./sqlite-3.41.0/sqlite3.c
 
 RESOURCES = \
 	locale/es.mo \
@@ -140,8 +138,7 @@ ifdef LINUX_TARGET
 ifndef STATIC_LIBRARY_TARGET
 LIBS += \
 	$(call _L,pthread) \
-	$(call _L,dl) \
-	$(call _L,sqlite3)
+	$(call _L,dl)
 endif
 
 else
